@@ -1,8 +1,11 @@
 #!/usr/bin/env -S uv run
 import argparse
+import signal
 import sys
 import warnings
 import os
+
+signal.signal(signal.SIGINT, lambda *_: sys.exit(130))
 
 warnings.filterwarnings("ignore")
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
